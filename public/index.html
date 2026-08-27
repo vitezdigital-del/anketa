@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Anketa za zaposlene u školskom sistemu o psihološkom stanju i ličnostima nastavnog kadra i uticaju na kolektiv i učenike." />
+    <title>Psihološko stanje i ličnost nastavnog kadra</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var data = JSON.parse(sessionStorage.getItem("anketa-napredak"));
+          if (!data || !data.view) {
+            return;
+          }
+          if (data.view === "survey") {
+            document.documentElement.classList.add("is-restoring", "is-restoring-survey");
+          } else if (data.view === "complete") {
+            document.documentElement.classList.add("is-restoring", "is-restoring-complete");
+          }
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main id="sadrzaj" class="page">
+      <section class="landing" id="landing" aria-labelledby="naslov-ankete">
+        <div class="landing__glow" aria-hidden="true"></div>
+        <div class="panel landing__panel">
+          <div class="landing__flag" aria-hidden="true">
+            <span class="landing__flag-red"></span>
+            <span class="landing__flag-blue"></span>
+            <span class="landing__flag-white"></span>
+          </div>
+
+          <div class="landing__body">
+            <header class="landing__header">
+              <div class="landing__emblem">
+                <img
+                  class="landing__crest"
+                  src="images/mali-grb-srbije.jpg"
+                  alt="Mali grb Republike Srbije"
+                  width="294"
+                  height="419"
+                />
+              </div>
+              <p class="landing__kicker">Istraživanje u školama Republike Srbije</p>
+            </header>
+
+            <h1 id="naslov-ankete" class="landing__title">
+              Psihološko stanje i ličnost nastavnog kadra
+            </h1>
+
+            <p class="landing__intro" id="uvod-ankete">
+              Ova anketa namenjena je osobama koje rade u školskom sistemu u Srbiji. Na osnovu svog uvida, procenjujete kakvo je uopšte psihološko stanje nastavnog kadra, kakve su ličnosti nastavnika i kako to utiče na kolektiv i na decu sa kojom rade.
+            </p>
+
+            <p class="landing__note">
+              Odgovori su poverljivi i koriste se isključivo u istraživačke svrhe. Popunjavanje je dobrovoljno.
+            </p>
+
+            <ul class="landing__meta">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75" />
+                  <path d="M12 8v4.25L15 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span id="trajanje-ankete">Vreme popunjavanja: oko 8 minuta</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M7 7h10M7 12h10M7 17h6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                </svg>
+                <span>Broj pitanja: <span id="broj-pitanja">25</span></span>
+              </li>
+            </ul>
+
+            <button type="button" class="button button--primary" id="zapocni-anketu">
+              Započni anketu
+            </button>
+
+            <aside class="landing__approval" id="odobrenje-ankete">
+              <p class="landing__approval-label">Zvanično odobrenje</p>
+              <p>
+                Anketu je odobrilo
+                <strong>Ministarstvo prosvete Republike Srbije</strong>.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="survey" id="survey" hidden aria-labelledby="pitanje-tekst">
+        <div class="panel survey__panel">
+          <div class="survey__progress">
+            <div class="survey__progress-row">
+              <p class="survey__progress-text" id="napredak-tekst">1 od 25</p>
+              <p class="survey__progress-percent" id="napredak-procenat">4%</p>
+            </div>
+            <div
+              class="progress-bar"
+              id="napredak-bar"
+              role="progressbar"
+              aria-label="Napredak ankete"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="4"
+              aria-valuetext="Pitanje 1 od 25, 4%"
+            >
+              <div class="progress-bar__fill" id="napredak-ispuna"></div>
+            </div>
+          </div>
+
+          <form class="survey__form" id="anketa-forma" action="#" method="get">
+            <div class="survey__stage" id="anketa-korak">
+              <p class="survey__kicker" id="pitanje-broj">Pitanje 1</p>
+              <h1 class="survey__question" id="pitanje-tekst" tabindex="-1"></h1>
+              <div class="options" id="opcije" role="group" aria-labelledby="pitanje-tekst"></div>
+              <p class="survey__error" id="greska" role="alert" tabindex="-1" hidden></p>
+            </div>
+          </form>
+
+          <div class="survey__nav">
+            <button type="button" class="button button--secondary" id="nazad" disabled>
+              Nazad
+            </button>
+            <button type="button" class="button button--primary" id="dalje">
+              Dalje
+            </button>
+          </div>
+
+          <div class="survey__restart">
+            <button type="button" class="button button--quiet" id="vrati-na-pocetak">
+              Vrati se na početak
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="complete" id="complete" hidden aria-labelledby="naslov-zavrsetka">
+        <div class="panel complete__panel">
+          <div class="complete__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M14 24.5 21 31.5 34 16.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h1 id="naslov-zavrsetka" class="complete__title" tabindex="-1">
+            Anketa je uspešno završena.
+          </h1>
+          <p class="complete__intro" id="poruka-zavrsetka">
+            Hvala vam što ste izdvojili vreme. Vaša procena pomaže boljem razumevanju psihološkog stanja nastavnog kadra i njegovog uticaja na tim i na učenike. Pored toga će pozitivno uticati i na buduću psihičku stabilnost malog Filipa, jer će znati da ima „na nivou“ kumu!
+          </p>
+          <div class="complete__restart">
+            <button type="button" class="button button--quiet" id="vrati-na-pocetak-zavrsetak">
+              Vrati se na početak
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/questions.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
